@@ -82,7 +82,7 @@ class App:
         self.started = time.time()
         self.stop_evt = threading.Event()
         self.toast = None
-        self.atk = sensors.Atk()
+        self.atk = sensors.laptop()
         self.batt = sensors.Battery()
         self.applock = applock.AppLock()
         self.net = netmon.NetMon(self._traffic)

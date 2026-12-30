@@ -239,11 +239,11 @@ function renderCpu() {
   const hot = H.cpuT.filter(v => v != null && v >= 90).length, n = H.cpuT.filter(v => v != null).length;
   $('cpuThermState').innerHTML = ct == null ? 'not reported' : ct >= 95 ? '<span class="c-red">at the limit</span>' : ct >= 90 ? '<span class="c-amb">hot</span>' : 'normal';
   const th = ct == null ? `<div class="kv lead" style="margin-top:0"><span>Package power</span><b>${cpu.pkg_w == null ? 'not reported' : watts(cpu.pkg_w)}</b></div>
-    <p class="hint">This PC does not give Windows its CPU temperature or fan speed. Game Lock reads them on ASUS laptops only. Other tools use a low-level driver for this; Game Lock does not, because anti-cheats can object to such drivers.</p>` : `<div class="kv lead"><span>Package temperature</span><b>${ct ?? '--'} °C</b><span>Typical limit (Tjmax)</span><b class="c-mag">100 °C</b>
+    <p class="hint">This PC does not give Windows its CPU temperature or fan speed. Game Lock reads them on ASUS laptops and Lenovo gaming laptops, and needs administrator rights on Lenovo. Other tools use a low-level driver for this; Game Lock does not, because anti-cheats can object to such drivers.</p>` : `<div class="kv lead"><span>Package temperature</span><b>${ct ?? '--'} °C</b><span>Typical limit (Tjmax)</span><b class="c-mag">100 °C</b>
     <span>Caution / warning</span><b>90 / 98 °C</b><span>Time ≥ 90 °C (shown window)</span><b>${n ? Math.round(100 * hot / n) : 0}%</b>
     <span>CPU fan</span><b>${se.fans && se.fans.cpu != null ? se.fans.cpu + ' rpm' : '--'}</b><span>GPU fan</span><b>${se.fans && se.fans.gpu != null ? se.fans.gpu + ' rpm' : '--'}</b>
     <span>Package power</span><b>${watts(cpu.pkg_w)}</b></div>
-    <p class="foot">One sensor for the whole package (ASUS ACPI, read-only). Many CPUs slow down at 95 to 105 °C. Windows does not report heat per core, so the map on the left shows load.</p>`;
+    <p class="foot">One sensor for the whole package (from the laptop's firmware, read-only). Many CPUs slow down at 95 to 105 °C. Windows does not report heat per core, so the map on the left shows load.</p>`;
   if ($('cpuTherm')._h !== th) { $('cpuTherm').innerHTML = th; $('cpuTherm')._h = th; }
   const gh = (TUNE && TUNE.ghelper) || {};
   drawLanes($('cpuLanes'), [

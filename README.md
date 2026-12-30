@@ -26,7 +26,7 @@ The program is not signed, because a signing certificate costs money every year.
 
 ### Why it asks for administrator rights
 
-Windows needs them for frame timing, drive health, cleaning RAM and changing the priority of some apps. If you decline, the app still opens without those parts. The window itself runs with your normal rights.
+Windows needs them for frame timing, drive health, CPU temperature on Lenovo laptops, cleaning RAM and changing the priority of some apps. If you decline, the app still opens without those parts. The window itself runs with your normal rights.
 
 ## Will it raise my FPS?
 
@@ -82,7 +82,7 @@ You need 64-bit Windows and Edge, Chrome or Brave for the window. Edge comes wit
 | GPU load and video memory | Any graphics card |
 | GPU clocks, temperature, power | NVIDIA only |
 | Drive wear and temperature | NVMe drives only |
-| CPU temperature and fan speed | ASUS laptops only |
+| CPU temperature and fan speed | ASUS laptops, and Lenovo gaming laptops (Legion, LOQ) whose firmware reports it |
 | CPU power | PCs that report it to Windows |
 
 Game Lock was developed and tested on one laptop with Windows 11, an Intel CPU and an NVIDIA GPU. On AMD systems, desktops and larger CPUs only the layout was checked, with simulated data. Windows 10 is untested. If something looks wrong on your PC, please [open an issue](https://github.com/suryansh-gg/gamelock/issues) with your CPU, GPU and Windows version.
@@ -116,4 +116,4 @@ The backend is Python (`app/`), the pages are plain JavaScript without a framewo
 
 [MIT](LICENSE). Frame timing comes from Intel's [PresentMon](https://github.com/GameTechDev/PresentMon) 2.6.0, included unchanged and also under the MIT license. See [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt).
 
-Game Lock is not affiliated with Intel, NVIDIA, AMD, ASUS or any game or anti-cheat company.
+Game Lock is not affiliated with Intel, NVIDIA, AMD, ASUS, Lenovo or any game or anti-cheat company.

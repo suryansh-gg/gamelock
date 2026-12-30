@@ -2,8 +2,8 @@
 
 ASUS ACPI (\\\\.\\ATKACPI, the "ASUS System Control Interface" driver G-Helper uses):
   only the DSTS *read* method is ever sent. The DEVS write method (which changes
-  fans / power modes) is never used. Other brands have no such common interface,
-  so there the CPU temperature and fan speed are reported as unavailable.
+  fans / power modes) is never used. Lenovo gaming laptops: see lenovo.py. On other
+  PCs the CPU temperature and fan speed are reported as unavailable.
   CPU temp = value - 0x10000 (deg C), fan = (value - 0x10000) * 100 RPM.
 Battery: documented IOCTL_BATTERY_* calls (no admin). On battery the discharge
   rate is the whole laptop's draw (measured). On AC the wall draw and mains
@@ -13,6 +13,9 @@ import ctypes
 import ctypes.wintypes as wt
 import struct
 import threading
+import winreg
+
+import lenovo
 
 k32 = ctypes.WinDLL("kernel32", use_last_error=True)
 setupapi = ctypes.WinDLL("setupapi", use_last_error=True)
@@ -59,6 +62,22 @@ class Atk:
         if "mid" in fans and fans["mid"] == 0:
             fans.pop("mid")
         return {"ok": True, "cpu_temp": t if t is not None and 0 < t < 120 else None, "fans": fans}
+
+
+def _maker():
+    try:
+        with winreg.OpenKey(winreg.HKEY_LOCAL_MACHINE, r"HARDWARE\DESCRIPTION\System\BIOS") as k:
+            return str(winreg.QueryValueEx(k, "SystemManufacturer")[0])
+    except OSError:
+        return ""
+
+
+def laptop(atk=None, maker=None):
+    """The temperature/fan reader for this PC."""
+    atk = atk or Atk()
+    if not atk.ok and (_maker() if maker is None else maker).strip().lower() == "lenovo":
+        return lenovo.Lenovo()
+    return atk
 
 
 # ------------------------------------------------------------------ battery
